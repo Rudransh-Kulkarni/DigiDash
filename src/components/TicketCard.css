@@ -1,0 +1,396 @@
+.ticket-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  animation: slideIn 0.3s ease-out;
+}
+
+.ticket-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(21, 72, 152, 0.15);
+  border-color: #154898;
+}
+
+/* Story level (top level) */
+.ticket-card-story {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+}
+
+.ticket-card-story:hover {
+  border-color: #154898;
+}
+
+/* Task level (Dev, Test) */
+.ticket-card-task {
+  background: #f8f9fa;
+  border: 1px solid #cbd5e0;
+  border-left: 4px solid #154898;
+  margin-top: 8px;
+  padding: 10px;
+  box-shadow: none;
+}
+
+.ticket-card-task:hover {
+  transform: translateX(2px);
+  box-shadow: 0 2px 6px rgba(21, 72, 152, 0.1);
+  border-left-color: #0d3a6f;
+}
+
+/* Subtask level (lowest level) */
+.ticket-card-subtask {
+  background: #fafafa;
+  border: 1px solid #d1d5db;
+  border-left: 3px solid #6b7280;
+  margin-top: 6px;
+  padding: 8px;
+  box-shadow: none;
+}
+
+.ticket-card-subtask:hover {
+  transform: translateX(2px);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  border-left-color: #4b5563;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+
+.ticket-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.expand-button {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #154898;
+  transition: all 0.2s;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.expand-button:hover {
+  background: #e6eef7;
+  color: #0d3a6f;
+}
+
+.expand-button svg {
+  transition: transform 0.2s;
+}
+
+.expand-button.expanded svg {
+  transform: rotate(90deg);
+}
+
+.ticket-key {
+  font-size: 12px;
+  font-weight: 700;
+  color: #154898;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.ticket-card-task .ticket-key {
+  color: #154898;
+}
+
+.ticket-card-subtask .ticket-key {
+  color: #4b5563;
+  font-size: 11px;
+}
+
+.child-count {
+  font-size: 10px;
+  font-weight: 600;
+  color: #154898;
+  background: #e6eef7;
+  padding: 2px 6px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.ticket-card-task .child-count {
+  color: #154898;
+  background: #e6eef7;
+}
+
+.ticket-badges {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.story-points {
+  font-size: 16px;
+  font-weight: 800;
+  color: white;
+  background: #154898;
+  padding: 6px 12px;
+  border-radius: 50%;
+  min-width: 36px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(21, 72, 152, 0.3);
+  white-space: nowrap;
+  transition: all 0.2s;
+  border: 2px solid white;
+}
+
+.story-points:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(21, 72, 152, 0.5);
+  background: #0d3a6f;
+}
+
+.ticket-card-task .story-points {
+  font-size: 14px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 5px 10px;
+  background: #154898;
+  box-shadow: 0 3px 6px rgba(21, 72, 152, 0.3);
+}
+
+.ticket-card-subtask .story-points {
+  font-size: 12px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 4px 8px;
+  background: #6b7280;
+  box-shadow: 0 2px 4px rgba(107, 114, 128, 0.3);
+}
+
+.ticket-priority {
+  font-size: 10px;
+  font-weight: 600;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.ticket-card-subtask .ticket-priority {
+  font-size: 9px;
+  padding: 2px 6px;
+}
+
+.ticket-summary {
+  font-size: 14px;
+  color: #2d3748;
+  margin-bottom: 12px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ticket-card-task .ticket-summary {
+  font-size: 13px;
+  -webkit-line-clamp: 2;
+}
+
+.ticket-card-subtask .ticket-summary {
+  font-size: 12px;
+  -webkit-line-clamp: 2;
+  margin-bottom: 8px;
+}
+
+.ticket-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+  gap: 8px;
+}
+
+.ticket-card-subtask .ticket-footer {
+  padding-top: 6px;
+}
+
+.ticket-type {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.ticket-card-subtask .ticket-type {
+  font-size: 10px;
+  padding: 3px 6px;
+}
+
+.ticket-assignee {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.assignee-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.ticket-card-task .assignee-avatar {
+  width: 22px;
+  height: 22px;
+}
+
+.ticket-card-subtask .assignee-avatar {
+  width: 20px;
+  height: 20px;
+}
+
+.assignee-name {
+  font-size: 11px;
+  color: #4a5568;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ticket-card-subtask .assignee-name {
+  font-size: 10px;
+}
+
+/* Children/Subtasks container */
+.children-container {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 2px solid #e2e8f0;
+  animation: expandDown 0.3s ease-out;
+}
+
+.ticket-card-task .children-container {
+  border-top: 2px solid #e6eef7;
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+@keyframes expandDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 2000px;
+  }
+}
+
+.children-header {
+  font-size: 12px;
+  font-weight: 700;
+  color: #154898;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ticket-card-task .children-header {
+  font-size: 11px;
+  color: #4b5563;
+}
+
+.children-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ticket-card-task .children-list {
+  gap: 6px;
+}
+
+@media (max-width: 768px) {
+  .ticket-card {
+    padding: 10px;
+  }
+
+  .ticket-card-task {
+    padding: 8px;
+  }
+
+  .ticket-card-subtask {
+    padding: 6px;
+  }
+
+  .ticket-summary {
+    font-size: 13px;
+  }
+
+  .assignee-name {
+    display: none;
+  }
+
+  .ticket-badges {
+    flex-wrap: wrap;
+  }
+
+  .story-points {
+    font-size: 14px;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 5px 10px;
+  }
+
+  .ticket-card-task .story-points {
+    font-size: 12px;
+    min-width: 28px;
+    min-height: 28px;
+  }
+
+  .ticket-card-subtask .story-points {
+    font-size: 11px;
+    min-width: 24px;
+    min-height: 24px;
+  }
+}
